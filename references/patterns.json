@@ -1,0 +1,575 @@
+[
+  {
+    "id": "ko-empty-praise",
+    "pattern": "(?:(?:(?:물어봐도|질문해도)\\s+되는\\s+)?(?:정말\\s+)?(?:좋은|훌륭한)\\s+질문(?:이에요|입니다|이네요)|(?:전혀[ \\t]+)?(?:초보(?:적인)?|기초적인|기본적인|(?P<self_criticism>멍청한|바보[ \\t]*같은|어리석은|이상한|민망한|부끄러운|창피한|죄송할))[ \\t]*질문(?:이|은)?[ \\t]*(?:전혀[ \\t]+)?아(?:닙니다|니(?:에요|예요|야|죠|(?(self_criticism)[며고]|(?!))))|(?:전혀[ \\t]+)?안[ \\t]+(?:멍청한|이상한|어리석은)[ \\t]+질문(?:이에요|이네요|입니다)|(?:물어(?:봐도|보는[ \\t]*걸)|질문하는[ \\t]*걸|모르셔도)[ \\t]*(?:전혀[ \\t]*)?(?:민망|부끄러워)하실[ \\t]*필요[ \\t]*없(?:어요|습니다))(?=[,.!?，。！？\\s]|\\Z)",
+    "hint": "질문 평가나 위로를 청한 말, 실제 위험을 풀어 준 설명은 살리세요. 사용자가 사실을 물었고 질문 수준이나 민망함만 되풀이했다면 바로 답해도 돼요.",
+    "sample": "좋은 질문이에요. 이 함수는 두 번 호출됩니다.",
+    "keep": "좋은 질문을 고르는 기준을 알려주세요.",
+    "opener": true,
+    "basis": [
+      "LOCAL",
+      "CC7112",
+      "GEN55",
+      "EDIT"
+    ],
+    "answer_intro": [
+      "(?P<learning>(?:물어보|질문하)(?:셔도|는 건)\\s*(?:괜찮|당연|자연스)[가-힣]*|(?:많[은이]|누구나|처음)[ 가-힣]{0,22}(?:헷갈[릴리려]|혼동|배우|모르)[ 가-힣]{0,22}(?:요|죠|니다)|(?:(?:첫\\s+[가-힣]{1,10}(?:이?면|이라면)|처음\\s+[가-힣 ]{0,18}(?:면|때는))\\s+)?(?:(?:충분히|당연히|정말) )?(?:헷갈(?:릴|리기)|혼동(?:할|하기))\\s*(?:만|수|쉬)[ 가-힣]{0,20}(?:요|죠|니다))",
+      "(?:전혀[ \\t]*)?(?:[가-힣]{1,6}(?:해|워)|걱정|사과)(?:(?:하실|할)\\s*(?:필요[가는]?\\s*없(?:어요|습니다)|일[이은]?\\s*아(?:니에요|닙니다))|(?:하지\\s*(?:않으셔도|않아도)|\\s*안\\s*하셔도)\\s*(?:돼요|됩니다|괜찮아요)|하지\\s*마세요)"
+    ],
+    "answer_body": "(?:라고|이라고)[ \\t]*(?:해|부)|(?:차이(?:는|점)|단위(?:예요|입니다)|[을를][ \\t]*뜻(?:해|합니다))|=\\s*\\d|\\d[\\d,.]*[ \\t]*[a-z가-힣³²]+[ \\t]*(?:=|예요|입니다|이기)|(?:에게|에서|으로)만[ \\t]+\\S+[ \\t]+(?:갑니다|가요|됩니다|보여요)|고[ \\t]+[가-힣 ]{1,24}면[ \\t]*(?:됩니다|돼요)|(?P<observation>^[\\w ·()-]{1,45}(?<!에서)[은는이가][ \\t]+[^.!?]{1,80}(?:[을를이가][ \\t]+|면[ \\t]+|에[ \\t]*따라|때문에)[^.!?]{1,60}(?:요|죠|니다|다)$)",
+    "learning_asides": [
+      "(?:(?:처음|처음엔|처음에는|처음이라면|처음이면)\\s*(?:(?:보|해\\s*보|접하)(?:면|시면|실\\s*때)\\s*)?|(?:누구나|많이들)\\s+)(?:[가-힣]+\\s+){0,4}(?:헷갈리|혼동하|구분하)(?:기\\s*(?:쉬워|어려워)|기\\s*쉽습니|기\\s*어렵습니|실\\s*(?:수\\s*있어|만해)|는\\s*법이에)(?:요|다)",
+      "(?:(?:모르는\\s*(?:걸|것을)\\s*)?(?:묻는|물어보는|질문하는)\\s*(?:게|것[은이])\\s*|(?:전혀\\s*)?)(?:이상한|민망한|부끄러운|쑥스러운)\\s*(?:일|질문)(?:은|이)?\\s*(?:전혀\\s*)?아(?:니에요|닙니다|니죠)",
+      "(?:(?:전혀|너무|조금도)\\s*)?(?:(?:민망해|미안해|쑥스러워|부끄러워|창피해)하실|죄송할|쑥스러울)\\s*(?:필요\\s*없는\\s*(?:(?:아주|가장)\\s*)?(?:[가-힣]+\\s+){0,2}질문(?:이에요|입니다)|(?:질문|일)(?:이|은)?\\s*(?:전혀\\s*)?아(?:니에요|닙니다))",
+      "(?:(?:[가-힣]+\\s+){0,3}처음(?:엔|에는|에|이라면|이면)?\\s*(?:[가-힣]+면\\s*)?)?(?:(?:누구나|많은\\s*(?:분|사람)(?:들이|이))\\s*)?(?:많이\\s*)?헷갈리(?:기\\s*쉬운|는)\\s*(?:부분|대목|말|질문)(?:이에요|입니다|이라(?:서)?\\s*(?:너무\\s*)?(?:걱정하지|부담\\s*갖지)\\s*않으셔도\\s*(?:돼요|됩니다))",
+      "(?:(?:정말|아주|꽤|의외로)\\s*)?(?:자주\\s*(?:받는|나오는)|많이들?\\s*(?:묻는|물어보는)|흔(?:히\\s*하는|한))\\s*질문(?:이에요|입니다|이죠|이기도\\s*해요)",
+      "처음(?:엔|에|에는|이라면|이면)\\s*(?:(?:조금|다소|좀)\\s*)?(?:낯설|생소할|헷갈릴)\\s*수(?:도)?\\s*있(?:어요|습니다|죠)",
+      "(?:(?:모르셔도|물어보셔도)\\s*)?(?:전혀\\s*)?(?:죄송|민망|미안)해?할\\s*(?:일|질문)(?:이|은)?\\s*(?:전혀\\s*)?아(?:니에요|닙니다)",
+      "(?:(?:처음(?:이?면|엔|에는)?|누구나|다들|많이들)\\s*)?(?:(?:충분히|당연히)\\s*)?(?:헷갈리|헷갈릴|혼동할|낯설|생소할)\\s*(?:만한|법한|수\\s*있는)\\s*(?:질문|부분|표현|말|용어|차이)(?:이에요|입니다|예요|이죠)"
+    ],
+    "reader_asides": [
+      "(?:자주|많이들?|흔히)\\s*(?:묻|물어보|질문하|여쭤보|궁금해하)(?:시는|는)\\s*(?:질문|부분|대목|내용)(?:이?에요|예요|입니다|이죠|이거든요|이라(?:서)?|인데요?)",
+      "(?:자주|많이들?|흔히)\\s*(?:물어보|묻|질문하|여쭤보|궁금해하)(?:시(?:는|는데)\\s*(?:편이에요|분이\\s*많아요)|세요|십니다|시죠|셔요|곤\\s*해요|시는\\s*거예요)|(?:자주|흔히|많이)\\s*(?:받는|나오는|들어오는)\\s*질문(?:\\s*중\\s*하나)?(?:이?에요|예요|입니다|이죠|이거든요|이라(?:서)?|인데요?)",
+      "(?:질문(?:을)?\\s*(?:하시|하|받으시)|궁금해하(?:시)?|물어보(?:시)?|(?:잘\\s*)?모르(?:시)?|(?:헷갈리|헷갈려\\s*하)(?:시|셔서)?|혼동하(?:시)?|막히)(?:는|신|실|시는)\\s*(?:분|사람)(?:들)?[이도은가]?\\s*(?:(?:의외로|생각보다|꽤|정말|아주|참)\\s*)?(?:많(?:아요|습니다|죠|거든요|은\\s*편이에요)|한둘(?:이)?\\s*아(?:니에요|닙니다))",
+      "(?:(?:다들|누구[나든]|대부분|많은\\s*(?:분|사람)(?:들)?[이도은]?)\\s*(?:(?:한\\s*번(?:쯤|씩)?|처음(?:엔|에는)?|여기서|잘|조금|많이)\\s*){0,3}(?:막히|헷갈리|모르|어려워하|실수하)(?:는데요?|기\\s*마련(?:이에요|이죠)|곤\\s*(?:해요|합니다)|죠|세요|거든요|는\\s*법이에요)|처음부터\\s*(?:다\\s*)?아는\\s*(?:분|사람)(?:은|이)?\\s*없(?:어요|습니다|죠))",
+      "(?:헷갈리|혼동하|모르|막히|낯설|어렵)(?:기\\s*쉬(?:운데요?|워요|운\\s*(?:부분|용어)(?:이에요|죠))|(?:는|운|설게\\s*느껴지는)\\s*(?:게|것도|건|게요|것은|것이)\\s*(?:(?:아주|지극히|너무)\\s*)?(?:당연|자연스러)[가-힣]{1,7}|을?\\s*수밖에\\s*없(?:죠|어요|습니다))|헷갈려\\s*하(?:시)?는\\s*(?:것도|건|게)\\s*(?:당연|자연스러)[가-힣]{1,7}|모를\\s*수밖에\\s*없(?:죠|어요|습니다)",
+      "(?:다들|누구나|많은\\s*(?:분|사람)(?:들)?[이도은]?)\\s*(?:(?:처음(?:엔|에는)?|한\\s*번(?:쯤|씩)?|이\\s*부분에서|여기서)\\s*){0,2}(?:헷갈(?:려|리시)|혼동해|어려워해|잘\\s*몰라)(?:요|하세요|하죠)|(?:질문|문의)[을를]?\\s*(?:(?:꽤|정말|의외로)\\s*)?(?:많이|자주)\\s*(?:받|들어오)[가-힣]{0,6}(?:요|죠|니다)",
+      "(?:흔한|자주\\s*(?:받는|나오는))\\s*(?:질문|요청|실수)(?:이?라(?:서)?|이니(?:까)?|인데)(?:\\s*(?:너무|전혀))?\\s*(?:이상하게\\s*(?:생각하|보)|부담\\s*갖|걱정하)지\\s*않[ 가-힣]{0,12}(?:요|죠|니다)|(?:민망|창피|부끄러워|쑥스러워|자책)(?:해)?하실\\s*(?:필요|이유)(?:가|는)?\\s*없(?:어요|습니다|죠|고요)",
+      "(?:(?:이제라도|지금이라도)\\s*)?(?:물어보|질문하)(?:시?길|시기를|신\\s*(?:건|게))\\s*잘하(?:셨어요|셨습니다|신\\s*거예요)|(?:곧|금방|차차|차츰)\\s*(?:익숙해지|감이\\s*잡히)(?:실|게\\s*되실)\\s*(?:거예요|겁니다|거에요)|(?:곧|금방)\\s*익숙해질\\s*(?:거예요|겁니다)",
+      "(?:(?:지금|이제|늦게)\\s*(?:배우(?:셔도|더라도|신다고|셨다고)|시작(?:하셔도|하더라도|했다고|하신다고))\\s*(?:늦지\\s*않(?:았어요|았습니다)|뒤처진\\s*(?:건|게)\\s*아(?:니에요|닙니다))|(?:헷갈린|모른|틀렸)다고\\s*(?:(?:이해력|능력)(?:이|가)\\s*부족한|머리가\\s*나쁜)\\s*(?:건|게)\\s*아(?:니에요|닙니다))"
+    ],
+    "personal_asides": [
+      "(?:(?:너무|전혀|굳이|괜히|조금도|그렇게)\\s*)?(?:(?:민망|창피|머쓱|미안|쑥스럽게\\s*생각)해하|(?:부끄러워|쑥스러워|부담스러워)하|자책하|마음\\s*쓰|신경\\s*쓰|부담\\s*갖|주눅\\s*들|기죽)(?:지\\s*(?:마(?:세요|시고요|요)?|않(?:아도|으셔도)\\s*(?:돼(?:요)?|됩니다|괜찮아(?:요)?))|(?:실|을|질|하실)?\\s*(?:필요|이유)(?:가|는|도)?\\s*없(?:어(?:요)?|죠|습니다|다))|(?:(?:너무|전혀)\\s*)?(?:자책할|민망해할|머쓱해할|창피해할|부끄러워할|쑥스러워할|마음\\s*쓸|신경\\s*쓸|주눅\\s*들|기죽을)\\s*(?:필요|이유)(?:가|는|도)?\\s*없(?:어(?:요)?|죠|습니다|다)",
+      "(?:(?:헷갈리|모르|실수하|혼동하)는\\s*(?:건|게|일은)\\s*(?:흔한|당연한|자연스러운)\\s*일이라(?:서)?\\s*)?(?:너무\\s*|전혀\\s*)?(?:민망해|머쓱해|창피해|부끄러워|쑥스러워)하실\\s*(?:필요|이유)(?:가|는)?\\s*없(?:어요|습니다|죠)",
+      "(?:(?:전혀|딱히|하나도|조금도|절대|그렇게)\\s*)?(?:창피[한할]|민망[한할]|부끄러[운울]|쑥스러[운울]|자책[할해야]+|미안해할|주눅\\s*들)\\s*(?:일|것|거|게|이유)(?:은|는|이|가|도)?\\s*(?:전혀\\s*)?(?:아(?:니[야죠고]|니에요|닙니다|냐)|없(?:어(?:요)?|습니다|죠|다))",
+      "(?:(?:네가|너[는도]|당신[이은]|본인이|본인\\s*능력이)\\s*)?(?:(?:전혀|절대|결코|너무)\\s*)?(?:(?:바보|멍청이)(?:라(?:서)?|여서)?|(?:멍청|한심|둔|부족|못|이상)해서|(?:이해력|감각|재능|손재주|센스|능력)(?:이|가|은|는)?\\s*(?:부족한|없는)|(?:멍청한|둔한|바보\\s*같은|늦은|뒤처진|뒤떨어진|못하는)|(?:늦게|뒤늦게)\\s*(?:알게\\s*되신|아신|눈치채신))\\s*(?:그런\\s*)?(?:사람|것|게|건|거|탓|때문)?(?:이|은|는)?\\s*(?:전혀\\s*)?아(?:니[야죠고]|니에요|닙니다|냐|니라)|(?:(?:네|당신|본인)\\s*)?(?:눈썰미|이해력|손재주|솜씨|[가-힣]{0,4}(?:감각|실력|재능|능력))\\s*(?:문제|탓)(?:가|이|는|은)?\\s*아(?:니라|니[야죠]|니에요|닙니다)",
+      "(?P<permission>(?:모르(?:셔|더라)?도|몰라도|헷갈(?:려|리셔)도|서툴러도|좀\\s*늦어도)\\s*(?:(?:충분히|전혀)\\s*)?(?:괜찮(?:아(?:요)?|습니다|지)|돼(?:요)?|되는\\s*거[야죠])|(?:(?:낯설|어렵|배우|헷갈)[가-힣]{0,7}\\s*)?(?:(?:편하게|얼마든지|언제든지|부담\\s*없이)\\s*)?(?:물어보|물어봐|질문하|여쭤보)(?:셔도|도)\\s*(?:괜찮(?:아(?:요)?|습니다)|돼(?:요)?))",
+      "(?:처음부터|처음에)\\s*(?:다\\s*)?(?:알|아는|잘하(?:는|던)|잘할\\s*수\\s*있는|익숙한)\\s*(?:사람|분)(?:은|이|도)?\\s*없(?:어(?:요)?|죠|습니다|다)",
+      "(?:(?:이내|머지않아|금방|곧|차차|조금만\\s*지나면)\\s*)?(?:익숙해(?:질|지실)|감(?:이)?\\s*잡(?:힐|히실)|잘하게\\s*(?:될|되실))\\s*(?:거(?:야|예요|에요)|겁니다)|(?:생각보다|의외로)\\s*(?:많이들?\\s*)?(?:헷갈리|혼동하|어려워하)는\\s*(?:부분|지점|대목)(?:이에요|이죠|입니다|이야)",
+      "(?:(?:이렇게|그렇게|그런\\s*식으로)\\s*(?:생각하|느끼|헷갈리|생각하시)는\\s*(?:분|사람)(?:들)?(?:이|도)?\\s*(?:정말\\s*|꽤\\s*)?많(?:아(?:요)?|습니다|죠)|(?:누구나|다들|모두(?:가)?|많은\\s*(?:분|사람)(?:들이?|이|도)?|초보(?:자들[은도이]?|라면)|처음\\s*(?:하는|해보는|보는)\\s*(?:분|사람)(?:들)?[은도이]?)\\s*(?:(?:처음(?:엔|에는)?|거기서|여기서|다|한\\s*번(?:씩|쯤)?|조금씩|종종|많이|좀)\\s*){0,4}(?:서[툴투]|헷갈|헤매|어려워|막[혀히]|실수)[가-힣]{0,9})",
+      "(?P<situational>(?:(?:너|당신|본인|선생님|혼자|[가-힣]{1,8}님)(?:\\s*혼자)?만\\s*(?:그런|그렇|이런|이렇|그러|그렇게\\s*(?:느끼|생각하)|서툰|헷갈리)[가-힣]*\\s*(?:게|거|건|것[은이]?)?\\s*아(?:니[야죠]|니에요|닙니다|냐)|(?:나|저|우리|누구|다들|모두)(?:도|나|든지|가)?\\s*(?:처음(?:엔|에는)?\\s*)?(?:다\\s*)?(?:그랬|그래|그렇|그럴\\s*수\\s*있|그러|비슷)[가-힣]{0,8}|처음(?:엔|에는|이라면|이면)\\s*(?:다들?|누구나|모두)\\s*(?:그렇|그래|그러|그럴\\s*수\\s*있|비슷|서[툴투])[가-힣]{0,7}))"
+    ],
+    "discourse": {
+      "peers": "누구(?:나|든|라도)|다들|모두(?:가|들)?|(?:많은|여러|대부분의|상당수의|다른)\\s*(?:사람|분|초보)|(?:분|사람)(?:들)?(?:도|이|은)?\\s*(?:꽤\\s*|정말\\s*|의외로\\s*)?(?:많|여럿|적지|한둘)|(?:초심자|초보(?:자)?|입문자|경험자|숙련자|전문가|베테랑)(?:들)?(?:도|는|이|라면|조차)|(?:저|나|우리)(?:도|라도)|(?:처음|익숙하지\\s*않)[^\\s.,]{0,6}\\s*(?:[가-힣]+\\s*){0,2}(?:분|사람)(?:들|은|도|이)|많이들",
+      "listener": "당신|본인|스스로|자신|너[는도가만를]|네가|선생님|셔도|하실|으실|되실|하신|시지|하지\\s*마|하실\\s*필요|신\\s*것|신\\s*게|보시는|하시는|계신|두셨|으시면|분명\\s*같이",
+      "affect": "민망|머쓱|무안|부끄|창피|쑥스|주눅|기죽|자책|자괴|바보|멍청|한심|둔해|둔한|둔하|눈치\\s*없|이해력|눈썰미|뒤처|뒤쳐|난처|당혹|죄송|미안|부담\\s*(?:갖|가지|느끼)|재능\\s*(?:이\\s*)?없|자질\\s*(?:이\\s*)?없|당황|곱씹|신경\\s*쓰|낯부끄",
+      "difficulty": "헷갈|헛갈|혼동|착각|낯설|낯선|서툴|서투|어색|생소|막막|막히|막혀|헤매|버벅|혼란|모르|몰라|모를|잘못\\s*(?:알|이해|짚)|어려워하|감(?:이|을)?\\s*(?:잘\\s*)?(?:안|못)\\s*(?:오|잡)|갈피|감이\\s*없|놓치|의아|맞닥뜨리",
+      "judgment": "당연|자연|흔(?:한|하|해|히|한데)|이상하[지게]|드물지|정상|괜찮|무리\\s*(?:가|는)?\\s*없|이해(?:가|할\\s*만)|그럴\\s*(?:만|수)|그렇|그럴\\s*법|아니|아닙|아닌|아니라|않|없|마세요|마셔|하지\\s*마|안\\s*(?:해|하|들)|내려놓|탓\\s*(?:은|이|아)|필요|만(?:해|하|합|한|했)|수(?:도)?\\s*있|쉽(?:죠|습|거|네)|쉬(?:워|운|운데)",
+      "growth": "감(?:이|을)?\\s*잡|손에\\s*익|익숙해|익숙하|익힐|요령(?:이|을)?\\s*(?:생|익|잡)|자신감(?:이|을)?\\s*(?:생|붙|찾)|자연스러워|잘하게\\s*되|익숙하게\\s*(?:느|되)|능숙해|만회하|해내|해낼|자신\\s*있게|잘할\\s*수|같이\\s*[^.!?]{0,12}낼\\s*수",
+      "future": "차차|금방|곧|차츰|머지않|어느새|하다\\s*보면|하다\\s*보니|몇\\s*번|익히다\\s*보면|거예요|거야|겁니다|될\\s*(?:걸|거)|테니|시간이\\s*(?:지나|지날)|다음(?:엔|에는|부터)",
+      "experience": "처음|첫(?:날|번|술)|한\\s*번(?:씩|쯤)|한두\\s*번|그런\\s*(?:일|경험)|그럴\\s*때|그렇|그랬|그래요|그러더|서툴|출발점|익숙하지\\s*않|같은\\s*(?:일|생각|경험)|시작할\\s*때|초보|겪|뒤늦|나중에야",
+      "act": "생각|추측|궁금해하|궁금해(?:하)?[하신는지]|(?:물어|여쭤|질문)보?[는신길]|반응|따라[간한]|행동|시도|실수|모르[는셔]|못\\s*[가-힣]+시는|못\\s*하[는셔]|놓[친치]|짚[은으]|미처\\s*모|마음|곱씹|떠오르|따라\\s*하|고개를\\s*끄덕|보이는\\s*게|보이는\\s*건|알아두|궁금해|떠오르|돌이켜|못\\s*[가-힣]{1,3}시는",
+      "approval": "충분|타당|합리|당연|자연|무리\\s*(?:가\\s*)?없|이상(?:한|하[지게])|이해(?:가\\s*)?(?:돼|되|할\\s*만)|잘[한하]|잘했|흔한|기특|좋은|이치에|정상|쉬운\\s*(?:부분|거|일)|할\\s*만|할\\s*법|전혀\\s*아니|괜찮",
+      "dismissal": "비웃|핀잔|면박|빈정|무례|놀린|놀렸|웃[은던]"
+    }
+  },
+  {
+    "id": "ko-automatic-agreement",
+    "pattern": "(?:(?:핵심을\\s+)?정확히\\s+(?:짚으셨어요|짚으셨습니다)|전적으로\\s+(?:맞습니다|맞아요)|완전히\\s+맞는\\s+말씀입니다)(?=[.!?。！？\\s]|\\Z)",
+    "hint": "실제로 검토한 사실인지 확인하세요. 단순 지시나 허락에 붙인 동의라면 덜고, 근거 있는 정정 수용은 보존하세요.",
+    "sample": "핵심을 정확히 짚으셨어요. 요청하신 대로 파일을 열겠습니다.",
+    "keep": "오류가 난 위치를 정확히 짚어 주세요.",
+    "opener": true,
+    "basis": [
+      "LOCAL",
+      "CC3382",
+      "EDIT"
+    ]
+  },
+  {
+    "id": "ko-answer-preamble",
+    "pattern": "(?:요청하신|말씀하신)\\s+(?:내용|사항|부분)(?:을|에\\s+대해)\\s+(?:아래와\\s+같이\\s+)?(?:정리해\\s*드리겠습니다|설명해\\s*드리겠습니다)(?=[.!?。！？\\s]|\\Z)",
+    "hint": "본문을 예고할 뿐이면 덜고 내용부터 쓰세요. 전달 일정이나 실제 업무 약속이면 보존하세요.",
+    "sample": "요청하신 내용을 아래와 같이 정리해 드리겠습니다.",
+    "keep": "요청하신 내용을 내일 회의에서 설명해 드리겠습니다.",
+    "opener": true,
+    "basis": [
+      "LOCAL",
+      "EDIT"
+    ]
+  },
+  {
+    "id": "ko-exploration-meta",
+    "pattern": "(?:살펴보도록|알아보도록)\\s+하겠습니다(?=[.!?。！？\\s]|\\Z)",
+    "hint": "단순 도입이면 바로 설명하세요. 실제 조사 계획을 알리는 문장인지 먼저 확인하세요.",
+    "sample": "원인을 살펴보도록 하겠습니다.",
+    "keep": "로그를 살펴보고 원인을 확인할게요.",
+    "basis": [
+      "LOCAL",
+      "EDIT"
+    ]
+  },
+  {
+    "id": "ko-summary-signpost",
+    "pattern": "(?:결론적으로\\s*말씀드리면|요약하자면|정리하자면)(?=[,，:：\\s]|\\Z)",
+    "hint": "앞선 답을 되풀이하는지 확인하세요. 긴 설명을 실제로 줄이거나 사용자가 요약을 요청했다면 보존하세요.",
+    "sample": "정리하자면, 같은 설정을 쓰면 됩니다.",
+    "keep": "결론은 비교 실험을 마친 뒤 작성합니다.",
+    "opener": true,
+    "basis": [
+      "LOCAL",
+      "MEMOIR",
+      "EDIT"
+    ]
+  },
+  {
+    "id": "ko-unsolicited-offer",
+    "pattern": "(?:(?:드릴|줄)[ \\t]*수(?:도)?[ \\t]*있(?:습니다|어요|어|다|죠)|(?:볼|드릴|할|줄)까(?:요)?|것도[ \\t]*가능(?:합니다|해요)|(?:알려|말씀해)[ \\t]*주세요|(?:원하?(?:시면|면|신다면)|필요(?:하(?:시)?)?면|싶으?시면|주시면|있다면|궁금하시면|그에 맞춰)[^.!?。！？\\r\\n]{0,160}?(?:드릴게요|줄게(?:요)?|겠습니다))(?=[ \\t]*(?:[,，.!?。！？]|\\r?\\n|\\Z))",
+    "revision_cues": [
+      "다시[ \\t]*써|다듬(?:어|겠|을)|(?:짧게|간단히|간결하게)[ \\t]*(?:줄[여이]|요약해|정리해)|이어(?:서)?[ \\t]*설명",
+      "(?<![가-힣])(?:표|목록|체크리스트|한[ \\t]*(?:줄|문단))(?:로|으로)(?:도)?[ \\t]*(?:정리|요약|만들|바꿔)|파일로[ \\t]*저장",
+      "(?:어조|말투|문체|분량|톤)(?:을|를|이|이나|나|에|도|로|[ \\t(])[^.!?\\r\\n]{0,70}?(?:조정|간결|줄|바꾸|바꿔|맞춰|다르게|변경|손[봐보])|(?:말투|문체|어조)[가이]\\s*필요하(?:시)?면|(?:간결|정중|구체적)하게[ \\t]*(?:바꿔|줄|써|정리|다듬)",
+      "(?:영어|영문|한글|한국어)(?:로|판|[ \\t]*버전)(?:으로|도|이)?[ \\t]*(?:바꿔|바꾸|번역|옮겨|다시[ \\t]*써|필요)|맞춰[^.!?\\r\\n]{0,20}버전이[ \\t]*필요",
+      "(?:글|본문|섹션|단락|내용|항목|회의록)(?:에|을|를|도)[ \\t]*(?:반영|넣|추가|구체화|채우|채워|정리|완성|보완)|넣고[ \\t]*싶으시면|주시면[ \\t]*채워",
+      "(?:초안|문구|답변|문장|이[ \\t]*내용)(?:을|를)[ \\t]*(?:요약|번역|정리|[^.!?\\r\\n]{0,48}?(?:버전으로|말로|표현으로|형식으로)(?:도)?[ \\t]*(?:바꿔|바꾸|다듬|다시[ \\t]*써))|(?:짧은|간결한|격식[ \\t]*있는|(?:인쇄|게시|발표|공지|SNS)용)[ \\t]*버전(?:이\\s*필요하(?:시)?면|[^.!?\\r\\n]{0,42}(?:만들|바꿔|다듬))"
+    ],
+    "hint": "요청과 관계없는 끝맺음 제안(톤과 분량 조정, 정보를 주면 고쳐 주겠다는 제안)이면 덜어내세요. 빈칸과 가정 안내처럼 독자가 알아야 할 정보, 사용자가 선택해야 할 다음 단계, 사람 사이의 실제 업무 약속은 보존하세요.",
+    "sample": "원하시면 표로도 정리해 드릴 수 있습니다.",
+    "keep": "변경할 배송 주소를 알려 주시면 주문서를 수정해 드리겠습니다.",
+    "opener": false,
+    "basis": [
+      "LOCAL",
+      "WIKI",
+      "GEN55",
+      "WORKOFFER",
+      "EDIT"
+    ],
+    "tail_cues": [
+      "(?:(?:^|(?<=[.!?。！？\\n]))[ \\t]*(?:알려|말씀해)[ \\t]*주시면[ \\t]*(?:함께[ \\t]*)?(?:반영해|넣어|추가해)|(?:문의처|연락처)(?:\\([^\\n)]{1,40}\\))?[을를][ \\t]*알려[ \\t]*주시면[ \\t]*(?:함께[ \\t]*)?넣어)[ \\t]*드릴"
+    ],
+    "postscript_cues": [
+      "(?:다시\\s*(?:쓰|써|정리)|다듬(?:어|을)|고쳐\\s*(?:쓰|써)|(?:넣|담|채)[어워](?:서)?\\s*(?:수정|정리|완성)|(?:줄|문장|문단)(?:을|도)?\\s*(?:덧붙|추가)|(?:영문|한글|번역)\\s*병기)",
+      "(?:짧[은고게]|줄인|간결한|격식\\s*있는|[가-힣A-Za-z]{1,15}용|(?:톤|말투|문체|분량|격식)[을를]?\\s*(?:바꾼|조절한))[^.!?。！？\\r\\n\\ufffc]{0,30}?(?:버전|문구|표현)|(?:완성본|안내문|초안|본문|문안|메일)(?:으로|에|\\s*전체로)(?:도)?\\s*(?:정리|[^.!?。！？\\r\\n\\ufffc]{0,12}넣어)",
+      "(?:아래|이|그|추가할|빠진)\\s*(?:내용|정보|부분)[을를도]?\\s*(?:알려|말씀해)\\s*주시면\\s*(?:반영|채워)|(?:알려|말씀해)\\s*주시면\\s*(?:(?:거기에|그에|자연스럽게|함께)\\s*)?(?:채워\\s*넣|맞춰\\s*(?:쓰|써|다듬))",
+      "(?:어조|문체|말투|톤|분량)(?:이?나|과|와|을|를|이|가|에|으로)?\\s*(?:(?:조금|더)\\s*)?(?:맞|바꾸|바꿔|줄|필요)|(?:원하시|원하|필요하)는\\s*(?:말투|문체|톤|분위기)",
+      "(?:[가-힣A-Za-z]+용(?:으로|에)|(?:영문|한글|영어|한국어)판)(?:도)?\\s*(?:(?:조금|더|짧게)\\s*)?(?:줄[여이]|만들|바꿔|써)|(?:넣은|언급하는|줄인)\\s*버전(?:도|으로)?\\s*(?:만들|작성)"
+    ]
+  },
+  {
+    "id": "ko-double-passive-seen",
+    "pattern": "보여(?:지(?:는|며|고)|진(?:다|다고|다는|\\s)|집니다|졌|져|질\\s+수)",
+    "hint": "의미가 같으면 ‘보이다’로 줄이세요. 인용문과 의도적인 말투는 보존하세요.",
+    "sample": "이 문제가 중요하게 보여집니다.",
+    "keep": "이 문제가 중요해 보입니다.",
+    "basis": [
+      "LOCAL",
+      "EDIT"
+    ]
+  },
+  {
+    "id": "ko-double-passive-done",
+    "pattern": "되어(?:지(?:는|며|고)|진(?:다|다고|다는|\\s)|집니다|졌|져|질\\s+수)",
+    "hint": "‘되다’만으로 같은 뜻인지 확인하고 줄이세요. 인용문과 표현 자체를 설명하는 문장은 보존하세요.",
+    "sample": "검증이 완료되어졌습니다.",
+    "keep": "검증이 완료되었습니다.",
+    "basis": [
+      "LOCAL",
+      "EDIT"
+    ]
+  },
+  {
+    "id": "ko-beyond-merely",
+    "pattern": "(?:단순(?:히|한)\\s+[^.!?。！？\\r\\n]{1,70}?(?:을|를)\\s+넘어(?:서)?(?=\\s|[,，])|단순(?:히|한)\\s+[^.!?。！？\\r\\n,，;:]{1,70}?(?:이|가)\\s+아니라\\s+[^.!?。！？\\r\\n,，;:]{1,70})",
+    "hint": "실제 범위나 기능이 달라지면 그 차이를 남기세요. 지침이나 고객 안내에서 두 대상을 빗대기만 했다면 말머리와 뒤의 비유를 함께 덜고 구체적인 안내를 남기세요.",
+    "sample": "단순히 도구가 아니라 새로운 경험입니다.",
+    "keep": "원인은 권한 문제가 아니라 만료된 토큰입니다.",
+    "basis": [
+      "KNEWS",
+      "KJOB",
+      "SHIV",
+      "EDIT"
+    ]
+  },
+  {
+    "id": "ko-dramatic-cold-metaphor",
+    "pattern": "(?:수치(?:는|가)|숫자(?:는|가))\\s+차가(?:웠다|웠습니다|웠어요|운\\s+진실)|평가(?:는|가)\\s+냉혹(?:했다|했습니다|했어요)",
+    "hint": "분위기만 강조한다면 원문에 있는 수치나 평가부터 쓰세요. 자료에 없는 평가를 더하지 마세요. 의도적인 문학 표현은 보존하세요.",
+    "sample": "수치는 차가웠다. 전환율은 1%였다.",
+    "keep": "수치는 지난해보다 낮았다.",
+    "basis": [
+      "KNEWS",
+      "EDIT"
+    ]
+  },
+  {
+    "id": "en-automatic-agreement",
+    "pattern": "You(?:['’]re|\\s+are)\\s+absolutely\\s+(?:right|correct)\\b",
+    "hint": "검토한 사실에 대한 동의인지 확인하세요. 단순 허락이나 요청에 붙인 칭찬이면 덜고 바로 답하세요.",
+    "sample": "You're absolutely right! I'll rename the file.",
+    "keep": "The right column contains absolute values.",
+    "opener": true,
+    "basis": [
+      "CC3382",
+      "CC7112",
+      "EDIT"
+    ]
+  },
+  {
+    "id": "en-empty-praise",
+    "pattern": "(?:no[,—–][ \\t]*)?(?:(?:(?:(?:that|it)(?:['’]s|\\s+is)\\s+(?:such\\s+)?(?:a\\s+)?(?:perfectly\\s+)?)?(?:(?:great|excellent|brilliant|thoughtful|reasonable|fair)\\s+(?:question|idea|point)|good\\s+question))|(?:(?:(?:that|it|this)(?:['’]s|\\s+is)\\s+)?(?:(?:absolutely|definitely)\\s+)?not\\s+(?:at\\s+all\\s+)?a\\s+|(?:that|it|this)\\s+isn['’]t\\s+a\\s+)(?:beginner(?:['’]s)?|dumb|stupid|silly|basic|foolish|embarrassing|na[iï]ve)\\s+question(?:\\s+at\\s+all)?|(?:there['’]s\\s+)?no\\s+need\\s+to\\s+(?:apologi[sz]e\\s+for|feel\\s+(?:silly|embarrassed)\\s+about)\\s+(?:asking|(?:that|the)\\s+question)|you(?:['’]re|\\s+are)\\s+asking\\s+(?:exactly\\s+)?the\\s+right\\s+question(?:\\s+here)?)(?=[ \\t]*(?:[.!?:—–]|\\r?\\n|\\Z))|(?:it|that)(?:['’]s| is) not (?:silly|dumb|daft|stupid) to (?:ask|wonder)(?=,? (?:since|because) (?:it(?:['’]s| is) (?:easy to (?:forget|confuse|mix up)|not (?:obvious|intuitive))|(?:many|lots of) people (?:wonder|ask)))",
+    "hint": "질문의 수준을 평가하는 도입은 곧바로 설명해도 되는지 보세요. 평가나 위로를 청한 자리에서는 답의 일부로 남기세요.",
+    "sample": "Great question! The cache expires after one minute.",
+    "keep": "Great question for the panel.",
+    "opener": true,
+    "basis": [
+      "CC7112",
+      "GEN55",
+      "EDIT"
+    ],
+    "answer_intro": [
+      "(?P<learning>(?:(?:this|that|it)(?:['’]s| is)? )?(?:(?:(?:an?|one of the) )?(?:(?:[a-z]+ly|very|most|quite) )?(?:common|normal|natural|easy|understandable) (?:[\\w-]+ ){0,2}(?:questions?|confusion|mix[- ]ups?|mistakes?)|(?:[a-z]+ly )?(?:fine|okay|normal|natural|reasonable|understandable) to (?:ask|wonder)(?: about (?:this|that|it))?|(?:there(?:['’]s| is) )?(?:no shame in|nothing wrong with) (?:asking|wondering)|(?:lots of|many) people (?:ask|wonder) (?:this|that|the same thing)|easy to (?:mix [\\w ]{1,20} up|get (?:them|these|those) mixed up)|(?:trips|catches) (?:up )?(?:almost )?(?:everyone|a lot of people)(?: out| up)?(?: at first)?))",
+      "(?:(?:there(?:['’]s| is) )?no (?:need|reason) to |you (?:don['’]t (?:have|need) to |needn['’]t )|(?:please )?don['’]t )(?:apologi[sz]e|worry|feel [a-z-]+|be (?:sorry|silly|embarrassed|ashamed))(?: (?:at all|for asking))?",
+      "(?:no (?:apolog(?:y|ies) (?:needed|necessary)|worries|need for (?:an apology|apologies))(?: at all)?|(?:(?:that|it)(?:['’]s| is) )?not (?:an? [a-z-]+ question|embarrassing|silly|stupid|dumb) at all|nothing to (?:apologi[sz]e for|be (?:embarrassed|ashamed) (?:of|about)))"
+    ],
+    "answer_body": "(?:^\\s*|\\b(?:an?|the) (?:[\\w-]+ ){1,4}|\\b[\\w]+-[\\w]+ )means\\b|\\b(?:refers to|(?:is |feature )called|equals|measures|stands for)\\b|\\b(?:the|an?|both) (?:[\\w-]+ ){1,4}(?:uses?|shows?|contains?|consists? of|is an?)\\b|^(?:click|select|press|tap|open) (?:the|your)\\b|(?P<observation>^[a-z]+ the (?:[\\w-]+ ){1,4}(?:back (?:in|on|through)|into|onto|through)\\b|^(?:(?:an?|each) (?:[\\w-]+ ){1,3}[a-z]+s (?:the|its|an?)\\b|(?:when|if|once|while|as) [^,;]{3,80},|(?:[\\w-]+ ){1,4}[\\w-]+s\\b[^,;]{0,65} (?:as|if|when|because|inside|into|through|around|between)\\b))",
+    "learning_asides": [
+      "(?:(?:it|that|this)(?:['’]s| is) )?(?:(?:perfectly|completely|quite|totally) )?(?:understandable|natural|normal|easy|reasonable|common) to (?:mix (?:these|those|the two|them)(?: two)? up|confuse (?:the two|them)|be (?:confused|unsure)|wonder(?: about (?:that|this|it))?)",
+      "(?:(?:that|it|this)(?:['’]s| is) )?(?:(?:an? )?(?:(?:perfectly|entirely|very) )?(?:reasonable|normal|fair|natural|sensible|valid|good)|not (?:an? )?(?:silly|stupid|dumb|odd|weird)) (?:thing to (?:ask|wonder about)|question to ask)",
+      "(?:you(?:['’]re| are) not (?:the (?:first|only) one|alone) (?:to |in )(?:ask(?:ing)?|wonder(?:ing)?(?: about (?:this|that|it))?|mix(?:ing)? (?:these|them) up)|(?:most|many|lots of) (?:people|beginners) (?:get (?:these|them) mixed up|mix (?:them|these) up))",
+      "you(?:['’]re| are) not (?:the only (?:one|person)|alone) (?:who (?:asks?|wonders?|gets? confused|mixes? (?:them|these) up)|in (?:asking|wondering))(?: (?:about )?(?:this|that|these|it))?",
+      "(?:(?:the (?:names|terms)|they|those|these)(?:['’]re| are)|it(?:['’]s| is)) (?:really |very )?easy to (?:confuse|mix up|get (?:them|those|these) (?:two )?mixed up)",
+      "(?:that|it|this)(?:['’]s| is) (?:an? )?(?:(?:really|very|perfectly|completely) )?(?:common|normal|understandable|reasonable|fair|natural|easy) (?:question(?: to ask)?|thing to (?:ask|wonder(?: about)?)|mistake to make|mix[- ]up)",
+      "(?:and )?(?:please )?don['’]t feel (?:silly|embarrassed|sheepish|bad)(?: (?:about|for) asking)?",
+      "you(?:['’]re| are) in good company(?: (?:here|on that one))?",
+      "(?:(?:this|it|that)(?:['’]s| is) )?(?:not (?:silly|daft|obvious|intuitive) at all|(?:an? )?(?:easy|understandable|common) (?:mistake|mix[- ]up)(?: to make)?|(?:very|totally|perfectly|quite) (?:common|understandable|reasonable|fair))",
+      "(?:(?:this|these|that|those|they)(?:['’]re| are| is| can be)|it(?:['’]s| is)) (?:a (?:bit|little) |(?:quite|really) )?(?:confusing|tricky) (?:at first|the first time)",
+      "(?:there(?:['’]s| is) )?no (?:need|reason) to (?:think|feel) (?:you (?:should|ought to) have (?:already )?known (?:it|this|that))"
+    ],
+    "personal_asides": [
+      "(?:(?:please )?do(?:n['’]t| not) |(?:there(?:['’]s| is) )?no (?:need|reason) to |you (?:needn['’]t|don['’]t (?:need|have) to) )(?:feel (?:at all |so )?(?:bad|foolish|ridiculous|silly|ashamed|embarrassed|daft|sheepish|mortified|stupid)|be (?:ashamed|embarrassed)|beat yourself up|be (?:so |too )?hard on yourself|put yourself down|blame yourself)(?: (?:about|over|for) (?:it|that|this|asking|not knowing))?",
+      "(?:(?:there(?:['’]s| is) |that(?:['’]s| is) )?(?:no shame in (?:it|this|that|not knowing)|nothing (?:to (?:be |feel )?(?:ashamed|embarrassed|silly|bad) (?:of|about)|(?:silly|ridiculous|stupid|foolish|embarrassing|wrong) (?:about|with) (?:it|this|that|you)))|(?:it(?:['’]s| is) |that(?:['’]s| is) )?(?:not (?:at all )?(?:silly|daft|stupid|foolish|ridiculous|embarrassing)(?: at all)?|not an? (?:dumb|daft|silly|stupid|foolish) question(?: at all)?))",
+      "(?:(?:it|that|this) (?:does(?:n['’]t| not) (?:mean|make) |is(?:n['’]t| not) (?:a sign|proof) (?:that )?)you(?:['’]re| are)?|you(?:['’]re| are)(?: (?:really|definitely|certainly|absolutely))? not|you aren['’]t) (?:at all )?(?:stupid|slow|dumb|hopeless|behind|incompetent|clumsy|thick|bad at (?:it|this|that)|an? (?:idiot|fool|failure|fraud))(?: (?:at all|for (?:asking|not knowing)))?",
+      "(?:(?:not )?(?:being|getting|mixing|making|needing|missing|asking|forgetting) (?:[a-z'-]+ ){1,9}|(?:that|this|it) )does(?:n['’]t| not) (?:make you (?:stupid|slow|clumsy|an? (?:idiot|fraud|failure|fool|bad [a-z-]+))|(?:say|mean) anything about your (?:ability|intelligence|worth|skills?))",
+      "(?:(?:we(?:['’]ve| have) all|(?:most|many) of us have) (?:been there|done (?:that|it)|felt (?:that|this) way)|(?:it |that |this )?happens to (?:the best of us|everyone(?: at (?:some point|first))?)|every(?:one|body) (?:starts somewhere|has (?:that|this) moment)|(?:no one|nobody) (?:is|was)(?: ever)? born knowing(?: (?:it|this|that|everything|how to do (?:it|this)))?)",
+      "(?:you(?:['’]ll| will) (?:soon )?(?:get the hang of (?:it|this)|get used to it|pick it up)(?: (?:soon|in (?:no )?time|with practice))?|you(?:['’]re| are) doing (?:just |perfectly )?(?:fine|great|well)|(?:give|cut) yourself (?:a (?:little )?break|some slack))",
+      "(?:(?:nearly |almost )?(?:everyone|everybody)|(?:most|many|plenty of|a lot of|lots of|countless) (?:[a-z-]+ ){0,2}(?:people|folks|us|beginners|newcomers|learners|first-timers|[a-z]{3,18}s)|beginners|newcomers|people) (?:(?:often|also|usually|just|sometimes) )?(?:(?:gets?|got) (?:confused|stuck|mixed up|tripped up)|mix(?:es)? (?:them|these|those|the two) up|struggl(?:es?|ed) (?:with (?:this|that|it)|here)|(?:aren['’]t|are not|isn['’]t|is not) sure(?: about (?:[a-z-]+ ){0,4}[a-z-]+)?)(?: (?:at first|here|too|sometimes|the first time|all the time|at some point|on (?:this|that) (?:one|bit)))?",
+      "(?:it|that|this)(?:['’]s| is) (?:an? |one of (?:the|those) )?(?:(?:quite|perfectly|very|really|totally) )?(?:common (?:point|source|cause) of confusion|easy (?:thing|detail) to (?:miss|forget|overlook)|common (?:stumbling block|misconception)|normal (?:thing to (?:wonder|miss)|reaction))",
+      "(?P<situational>(?:you(?:['’]re| are)(?: (?:definitely|certainly))? (?:not|hardly|far from) (?:alone|the (?:first|last|only)(?: (?:one|person))?)(?: (?:in (?:this|that)|here|on (?:this|that) one|to (?:do|think|feel) (?:it|that|this)|who (?:thinks|feels|does) (?:it|that|this)))?|(?:[a-z'-]+ ){1,5}(?:trips?|catches|catch|throws?) (?:up )?(?:almost |nearly )?(?:everyone|everybody|(?:a lot of|lots of|many|plenty of) (?:people|folks|us|beginners))(?: (?:up|out|off))?(?: (?:at (?:some point|first)|sometimes|the first time))?|(?:most people|many of us|everyone|everybody) (?:do(?:es)? (?:it|this|that)|make(?:s)? (?:this|that|the same) mistake)(?: (?:too|once|at first|at some point))|(?:lots of people|many people|plenty of people|many of us) (?:[a-z'-]+ ){1,6}without (?:knowing|realizing) (?:the (?:name|term)|it|that)))"
+    ],
+    "discourse": {
+      "peers": "\\b(?:every(?:one|body)|(?:many|lots of|loads of|plenty of|most|a lot of|so many|other|countless) (?:[a-z-]+ ){0,2}(?:people|folks|us|them|[a-z]{3,16}s)|(?:people|folks|beginners|newcomers|first[- ]timers|veterans|experts|professionals) (?:often|sometimes|usually|also|still|regularly)|even (?:the )?(?:[a-z-]+ ){0,2}[a-z]{3,16}s|(?:all|many|most) of us|we(?:['’]ve| have)? all|(?:some|someone) else)\\b",
+      "listener": "\\b(?:you|your|yourself|yours|one['’]s)\\b",
+      "affect": "\\b(?:embarrass\\w*|foolish|sheepish|ridiculous|daft|silly|stupid|asham\\w*|ashame|shame|apolog\\w*|self-conscious|awkward|intimidat\\w*|incompeten\\w*|hopeless|clueless|dumb|idiot|fraud|bad at|beat yourself up|hard on yourself|blame yourself|behind the curve)\\b|\\bblush\\w*\\b",
+      "difficulty": "\\b(?:mix(?:ed|es|ing)?\\b.{0,24}\\bup|mis(?:read|took|take|takes|taken)|confus\\w*|unsure|uncertain|stump\\w*|puzzl\\w*|baffl\\w*|trip(?:s|ped|ping)?\\b.{0,40}\\bup|thro(?:w|ws|wn|ew)\\b.{0,38}\\b(?:off|loop)|(?:get|gets|getting|got) (?:lost|stuck)|(?:struggl|hesitat|wonder|second-guess)\\w*|(?:not|never|n['’]t)\\s+(?:quite |really |ever )?(?:know\\w*|sure|realize\\w*|notice\\w*)|(?:aren|isn|don|doesn|didn)['’]t (?:even |really )?(?:sure|know|realize|notice)|without knowing|(?:not|hardly) (?:the )?(?:only|first|alone)|not (?:obvious|intuitive)|overlook\\w*|stumbling block|learning curve|double[- ]take|trick(?:y|ier))\\b|\\b(?:nod(?:ding)? along|catches? (?:a lot of|plenty of|many) (?:people|folks)|as if it['’]s obvious)\\b",
+      "judgment": "\\b(?:no|not|never|nothing|totally|perfectly|absolutely|natural|normal|common|understandable|okay|fine|fair|valid|reasonable|makes sense|easy|easy enough|forgivable|allowed|hardly|no wonder|no fault|not your fault|at all|no need|no reason|unnecessary|nobody expects|no one expects|go easy|give yourself|cut yourself|don['’]t|doesn['’]t|isn['’]t|aren['’]t|needn['’]t|shouldn['’]t|need not)\\b",
+      "growth": "\\b(?:hang of|knack|second nature|pick (?:it|this|that) up|get used to|feel (?:more )?(?:natural|familiar|comfortable|confident)|come naturally|find your feet|build confidence|muscle memory|feel like a pro|you(?:['’]ve| have) got this)\\b",
+      "future": "\\b(?:soon|before long|in no time|with (?:a little )?practice|eventually|over time|after a (?:few|little)|once|you(?:['’]ll| will)|going to|comes? with)\\b",
+      "experience": "\\b(?:first time|at first|at some point|first (?:few|couple)|to begin with|when (?:they|we|I) (?:first )?(?:start|started)|been there|done that|new to|new at|starting out|starts? somewhere|something like (?:that|this)|same (?:thing|spot|place|boat|mistake)|born knowing|in good company|late to|from day one|rookie|on (?:your|their) first|guilty of|do(?:es)? (?:it|this|that) too)\\b",
+      "act": "\\b(?:guess(?:es|ing)?|instinct|assumption|interpretation|hunch|reaction|mix[- ]?up|mistake|point of confusion|thought|question|move|getting corrected|being corrected|copying|nodding|blush(?:ing)?|curiosity|hesitation|trying|not knowing)\\b|\\b(?:situation|guesswork|blush|nodding|nodded|decision)\\b",
+      "approval": "\\b(?:reasonable|understandable|sensible|logical|natural|normal|fair|valid|smart|perfectly fine|common|commendable|well done|good (?:call|instinct)|makes sense|not far off|wasn['’]t far off|isn['’]t (?:the worst|silly)|wasn['’]t silly|nothing wrong|not (?:silly|dumb|ridiculous)|right (?:call|move))\\b|\\beasy (?:mix[- ]up|mistake)|(?:weren|wasn)[’\\']t (?:far|way) off\\b",
+      "dismissal": "\\b(?:snort\\w*|laugh\\w*|mock\\w*|smug|snide|unkind|rude|condescend\\w*)\\b"
+    }
+  },
+  {
+    "id": "en-as-ai-boilerplate",
+    "pattern": "As\\s+(?:an?\\s+)?(?:AI(?:\\s+(?:language\\s+model|assistant))?|large\\s+language\\s+model)\\s*[,，]",
+    "hint": "답에 필요 없는 정체성 도입은 덜어내세요. 실제 기능 한계나 사용자가 물은 정체성을 설명한다면 보존하세요.",
+    "sample": "As an AI language model, I can help with this topic.",
+    "keep": "The workshop discusses AI language models.",
+    "opener": true,
+    "basis": [
+      "WIKI",
+      "EDIT"
+    ]
+  },
+  {
+    "id": "en-worth-noting",
+    "pattern": "\\b(?:It(?:['’]s|\\s+is)\\s+(?:also\\s+)?(?:worth\\s+noting|important\\s+to\\s+note)|It\\s+should\\s+be\\s+noted)\\s+that\\b",
+    "hint": "강조가 없어도 뜻이 같으면 사실부터 쓰세요. 실제 주의사항이나 예외는 내용까지 지우지 마세요.",
+    "sample": "It is worth noting that the file is empty.",
+    "keep": "The file contains a note about the empty result.",
+    "basis": [
+      "OPUS5",
+      "WIKI",
+      "EDIT"
+    ]
+  },
+  {
+    "id": "en-empty-preamble",
+    "pattern": "(?:Certainly|Absolutely|Of\\s+course)[!,]\\s+(?:(?:I(?:['’]d|\\s+would)\\s+be\\s+happy\\s+to)|(?:I\\s+can\\s+help)|(?:Here(?:['’]s|\\s+is)))\\b",
+    "hint": "정형적인 인사말 대신 답이나 결과부터 쓰세요. 따뜻한 어조가 필요한 맥락인지 확인하세요.",
+    "sample": "Certainly! I'd be happy to explain the result.",
+    "keep": "Of course the result changes when the input changes.",
+    "opener": true,
+    "basis": [
+      "WIKI",
+      "EDIT"
+    ]
+  },
+  {
+    "id": "en-happy-to-help",
+    "pattern": "I(?:['’]d|\\s+would)\\s+be\\s+(?:more\\s+than\\s+)?happy\\s+to\\s+(?:help|assist|explain|provide)\\b",
+    "hint": "도움 의사를 예고할 뿐이면 실제 답으로 시작하세요. 명시적인 수락이나 역할 협의라면 보존하세요.",
+    "sample": "I'd be happy to help you understand the code.",
+    "keep": "I was happy to see the code working.",
+    "opener": true,
+    "basis": [
+      "LOCAL",
+      "WIKI",
+      "EDIT"
+    ]
+  },
+  {
+    "id": "en-summary-signpost",
+    "pattern": "(?:In\\s+conclusion|To\\s+sum\\s+up|In\\s+summary|The\\s+bottom\\s+line\\s+is)\\s*[:,]",
+    "hint": "끝에서 같은 답을 반복하는지 확인하세요. 실제 요약이나 결론이 필요한 긴 글은 보존하세요.",
+    "sample": "In conclusion, use the existing helper.",
+    "keep": "The report includes a conclusion about the helper.",
+    "opener": true,
+    "basis": [
+      "LOCAL",
+      "MEMOIR",
+      "EDIT"
+    ]
+  },
+  {
+    "id": "en-unsolicited-offer",
+    "pattern": "\\b(?:if[ \\t]+you(?:(?:['’]d| would) like| prefer| (?:want|share|tell|give|paste|send))|would[ \\t]+you[ \\t]+like|would it help (?:if I|to)|(?:do you )?want[ \\t]+(?:me[ \\t]+to|an? (?:(?:shorter|longer|different) )?version)|shall I|would an? |let me know if|tell me\\b|(?:(?<!.)|(?<=[.!?,;:—–][ \\t])|(?<=[.!?,;:—–]))(?:I (?:can|could)|happy to)|I(?:['’]m| am|['’]d be| would be) happy to)\\b",
+    "revision_cues": [
+      "\\b(?:rephrase|reword|summari[sz]e|condense|reformat|rework|rewrite|shorten|expand|polish|translate) (?:(?:it|this|that)(?=[.!?,;]| (?:in|into|to|as|for|with|if|or|instead|further)\\b|$)|(?:(?:a|the|your|my|this|that) )?(?:draft|summary|wording|sentence|paragraph|introduction|text|answer|reply|response|email|comment)\\b)|\\b(?:draft|write|rewrite|reword|rephrase|shorten|edit|polish) (?:a|the|your|my) (?:(?:shorter|longer|clearer) )?(?:PR|pull[ -]request) description\\b",
+      "\\b(?:tailor|adapt|recast) (?:it|this|that|the (?:items|line|comment|checklist|text|draft|reply|wording|response))\\b|\\b(?:make|adjust|change|match|tweak|tighten|punch up) (?:the|its|my|your|their) (?:tone|formality|length|wording|style|intro(?:duction)?|opening line)\\b",
+      "\\b(?:make|turn|put) (?:it|this|that) (?:shorter|longer|personal|more (?:formal|casual|concise|direct|detailed)|(?:in|into|as) (?:[\\w-]+ ){0,4}(?:version|summary|outline|line|paragraph|table|bullet points?|bullets?|checklist|email|handout|template))\\b",
+      "\\b(?:write|draft|prepare|create|make|do) (?:(?:it|this) in \\w+|an? (?:[\\w-]+ ){0,3}(?:version|summary|outline|checklist))\\b|\\bversion be (?:useful|helpful)\\b|\\b(?:like|want|prefer|offer) (?:an? |the )?(?:shorter|longer|more formal|more casual)\\b[^.!?\\r\\n]{0,55}?\\b(?:version|tone|wording)\\b",
+      "\\b(?:swap|fill in) (?:the |those )?(?:generic |specific |real )?(?:placeholders?|blanks?|names|file names|field names)\\b|\\bfill (?:them|those) in\\b|\\bgo (?:deeper|into more detail)\\b|\\b(?:add|include) a (?:line|paragraph|sentence|section)\\b",
+      "\\b(?:preferred tone|wording)\\b(?:etc\\.|[^.!?\\r\\n]){0,65}?\\band I['’]ll update it\\b|\\blet me know if you need anything else\\b(?![ \\t]+(?:from me|before|for|to)\\b)|\\b(?:like|prefer|want) (?:a |an )?(?:(?:more |less )?(?:formal|casual|playful|direct|friendly)|friendlier|funnier|warmer|different)(?: or [a-z-]+)? tone(?=[ \\t]*(?:[.!?,;(]|$))|\\b(?:like|prefer|want) it (?:shorter|longer),? or (?:more|less) (?:formal|casual|detailed|concise)\\b|\\bwork (?:it|them|that|those) into (?:the|your|this) (?:note|draft|text|message)\\b",
+      "\\bmake (?:this|the|my) (?:reply|message|e-?mail|draft|note) (?:shorter|longer|(?:more|less) (?:formal|casual|direct|detailed|personal))\\b"
+    ],
+    "hint": "상투적인 추가 제안이나 정보를 주면 고쳐 주겠다는 끝맺음이면 덜어내세요. 빈칸과 가정 안내, 실제 사용자 선택이나 승인이 필요한 질문, 사람 사이의 실제 업무 약속은 보존하세요.",
+    "sample": "Feel free to let me know if you need anything else.",
+    "keep": "Do you want me to open a PR or do you add this change yourself?",
+    "opener": false,
+    "basis": [
+      "WIKI",
+      "GEN55",
+      "WORKOFFER",
+      "EDIT"
+    ],
+    "tail_cues": [
+      "\\badd anything else(?=[ \\t]*(?:[?!.]|$))|\\b(?:add|include) (?:anything else|(?:more |any |the )?details),? (?:like|such as|about) (?:who|when|where|which|what|how|whether)\\b|\\bwant a version with\\b",
+      "\\bif you (?:tell|give|send|share)\\b[^!?;\\n]{1,160}?, (?:then )?I (?:can|could|will) (?:(?:add|include|fill in) (?:those|these|the) (?:details|specifics)|(?:add|work|fill) (?:those|these|them) in)(?=[ \\t]*(?:[.!?]|$))"
+    ],
+    "postscript_cues": [
+      "\\b(?:would|could|should|need|want|like|prefer|make|try) (?:one with a |an? |the )?(?:shorter|longer|warmer|gentler|friendlier|funnier|punchier|(?:more|less) (?:formal|casual|direct|detailed|personal|playful|concise)|different) (?:one|tone|wording|version|word count)\\b(?! of\\b)",
+      "\\b(?:this|it|that) (?:to (?:fit|match|suit) (?:the|a|your) (?:copy|draft|text|note|message|sign|placard|poster|newsletter|page|caption|space|word limit)|to (?:the|your) (?:length|tone|word count)|(?:a (?:bit|little) )?(?:(?:more|less) (?:formal|casual|direct|detailed)|shorter|longer|friendlier)(?=[ \\t]*(?:[.!?]|$)))\\b",
+      "\\b(?:it|them|these|those|that|those details) (?:in|into) (?:the|this|your) (?:copy|draft|text|note|message|sign|placard|poster|newsletter|page|caption|space|word limit)\\b",
+      "\\b(?:provide|write|draft|prepare) (?:a |another )?(?:version|copy|translation) (?:in|into) (?-i:[A-Z][a-z]+)\\b"
+    ]
+  },
+  {
+    "id": "en-inflated-contrast",
+    "pattern": "(?:\\b(?:It|This|That)(?:['’]s|\\s+is)\\s+not\\s+(?:just|merely|simply)\\s+(?:a|an)\\s+[^.!?\\r\\n]{1,90}?(?:[,;:—]\\s*(?:it(?:['’]s|\\s+is)|this\\s+is)|[.]\\s*(?:It(?:['’]s|\\s+is)|This\\s+is))\\b|\\bnot\\s+(?:just|merely|simply)\\s+[^.!?\\r\\n,;:]{1,70},[ \\t]+but(?:[ \\t]+also)?[ \\t]+[^.!?\\r\\n,;:]{1,70})",
+    "hint": "부정한 전제가 필요 없다면 실제 주장부터 쓰세요. 사실 정정이나 실제 대조, 추가 기능을 설명한다면 보존하세요.",
+    "sample": "It is not just a tool, but also a revolution.",
+    "keep": "The server is not running, but the client is.",
+    "basis": [
+      "SHIV",
+      "OPUS5",
+      "COPY",
+      "EDIT"
+    ]
+  },
+  {
+    "id": "en-more-than-just",
+    "pattern": "\\bmore\\s+than\\s+just\\s+(?:a|an)\\s+(?:tool|platform|product|project|task|service|solution|feature|story|journey)\\b",
+    "hint": "원문에 추가 기능이나 차이가 있으면 그 내용부터 쓰세요. 없으면 새 차이를 만들지 말고 강조만 덜어내세요. 실제 비교와 인용문은 보존하세요.",
+    "sample": "This is more than just a tool.",
+    "keep": "The job took more than just 10 minutes.",
+    "basis": [
+      "WIKI",
+      "EDIT"
+    ]
+  },
+  {
+    "id": "en-guided-tour-preamble",
+    "pattern": "Let['’]s\\s+delve\\s+into\\s+(?:the\\s+)?(?:details|topic|subject|question)\\b",
+    "hint": "내용을 예고할 뿐이면 본문부터 쓰세요. 실제 조사 제안이나 인용문이라면 보존하세요.",
+    "sample": "Let’s delve into the details.",
+    "keep": "The paper delves into the details of the experiment.",
+    "opener": true,
+    "basis": [
+      "COLING",
+      "WIKI",
+      "EDIT"
+    ]
+  },
+  {
+    "id": "en-honest-caveat-preamble",
+    "pattern": "The[ \\t]+honest[ \\t]+caveat[ \\t]*:",
+    "hint": "정형적인 주의 도입이면 한계 자체부터 쓰세요. 실제 기술적 한계와 필요한 예외 설명은 보존하세요.",
+    "sample": "The honest caveat: this method cannot identify individual authors.",
+    "keep": "This method cannot identify individual authors because its estimates apply to the whole corpus.",
+    "opener": true,
+    "basis": [
+      "SHIV",
+      "OPUS5",
+      "EDIT"
+    ]
+  },
+  {
+    "id": "ko-repeated-emotional-texture",
+    "pattern": "(?:감정|말|이야기)의[ \\t]+결(?:이|을|은|로|에|도|만)?(?=[ \\t,.!?。！？]|\\Z)",
+    "hint": "가까운 문맥에서 같은 추상 비유가 반복되는지 확인하세요. 원문에 구체적인 감정이나 말이 있으면 활용하고 없으면 중복만 덜어내세요. 한 번의 의도적인 비유는 보존하세요.",
+    "sample": "감정의 결을 읽었다. 잠시 후 이야기의 결을 짚었다.",
+    "keep": "감정의 결을 읽었다. 말의 결과를 확인했다.",
+    "basis": [
+      "KCHAT",
+      "EDIT"
+    ],
+    "repeat_within": 600
+  },
+  {
+    "id": "ko-repeated-half-beat",
+    "pattern": "(?:반|한)[ \\t]+박자[ \\t]+(?:늦게|늦춰|쉬고|쉬었다|쉬었습니다|쉬며)",
+    "hint": "같은 박자 비유가 반복되면 원문에 있는 침묵이나 행동만 활용하세요. 새 행동을 만들지 말고 중복만 덜어내세요. 한 번의 리듬 묘사와 음악 설명은 보존하세요.",
+    "sample": "그는 반 박자 늦게 답했다. 그녀는 한 박자 쉬고 말했다.",
+    "keep": "그는 반 박자 늦게 답했다. 악보에는 쉼표가 있었다.",
+    "basis": [
+      "KCHAT",
+      "EDIT"
+    ],
+    "repeat_within": 600
+  },
+  {
+    "id": "ko-perfect-opener",
+    "pattern": "완벽합니다(?=[ \\t]*[!！])",
+    "hint": "평가 근거 없는 축하 도입이면 결과나 답부터 쓰세요. 사용자가 완성도를 물었고 확인 근거가 있다면 보존하세요.",
+    "sample": "완벽합니다! 파일 이름을 바꾸겠습니다.",
+    "keep": "완벽합니다라는 표현을 인용했습니다.",
+    "basis": [
+      "CC6450",
+      "LOCAL",
+      "EDIT"
+    ],
+    "opener": true
+  },
+  {
+    "id": "ko-repeated-process-opener",
+    "pattern": "먼저[ \\t]+[^.!?。！？\\r\\n]{1,55}?(?:살펴볼게요|살펴보겠습니다|확인할게요)",
+    "hint": "조사 예고가 반복되면 원문에 있는 내용부터 쓰세요. 실제로 확인하지 않은 결과를 더하지 말고 중복만 덜어내세요. 필요한 작업 순서와 진행 안내는 보존하세요.",
+    "sample": "먼저 로그를 살펴볼게요. 먼저 설정을 확인할게요.",
+    "keep": "먼저 로그를 살펴볼게요. 확인 후 결과를 알려드릴게요.",
+    "basis": [
+      "LOCAL",
+      "CC39502",
+      "CC58600",
+      "EDIT"
+    ],
+    "repeat_within": 600,
+    "opener": true
+  },
+  {
+    "id": "ko-repeated-importance-opener",
+    "pattern": "(?:이것이|이게|이[ \\t]+점이)[ \\t]+중요한[ \\t]+이유",
+    "hint": "중요성 예고가 반복되면 원문에 있는 영향부터 쓰세요. 없는 인과나 결과를 더하지 말고 중복만 덜어내세요. 필요한 인과 설명은 보존하세요.",
+    "sample": "이것이 중요한 이유는 비용입니다. 이 점이 중요한 이유는 시간입니다.",
+    "keep": "이것이 중요한 이유는 비용입니다. 월 지출이 두 배가 됩니다.",
+    "basis": [
+      "GRAPH55",
+      "LOCAL",
+      "EDIT"
+    ],
+    "repeat_within": 600,
+    "opener": true
+  },
+  {
+    "id": "en-celebratory-opener",
+    "pattern": "(?:Perfect|Excellent|Superb)(?=[ \\t]*!)",
+    "hint": "근거 없는 축하 도입이면 덜고 결과부터 쓰세요. 실제로 확인한 완성도 평가나 사용자가 요청한 어조는 보존하세요.",
+    "sample": "Excellent! Messages 7 and 8 are done.",
+    "keep": "The perfect fit depends on the input.",
+    "basis": [
+      "CC6450",
+      "SDK67",
+      "EDIT"
+    ],
+    "opener": true
+  },
+  {
+    "id": "en-repeated-process-opener",
+    "pattern": "Let[ \\t]+me[ \\t]+start[ \\t]+by[ \\t]+(?:explaining|outlining|reviewing|walking[ \\t]+through|breaking[ \\t]+down)\\b",
+    "hint": "설명 순서만 예고하는 문장이 반복되면 실제 내용부터 쓰세요. 필요한 작업 안내와 순서 설명은 보존하세요.",
+    "sample": "Let me start by explaining the result. Let me start by reviewing the input.",
+    "keep": "Let me start by explaining the result. The cache expired.",
+    "basis": [
+      "CC39502",
+      "CC58600",
+      "EDIT"
+    ],
+    "repeat_within": 600,
+    "opener": true
+  },
+  {
+    "id": "en-repeated-importance-opener",
+    "pattern": "This[ \\t]+matters(?:[ \\t]+because\\b|[.!])",
+    "hint": "중요성 강조가 반복되면 원문에 있는 영향과 근거만 활용하세요. 새 근거를 더하지 말고 중복만 덜어내세요. 한 번의 자연스러운 인과 설명은 보존하세요.",
+    "sample": "This matters because costs rose. This matters because revenue fell.",
+    "keep": "This matters because the deadline is tomorrow.",
+    "basis": [
+      "GRAPH55",
+      "EDIT"
+    ],
+    "repeat_within": 600,
+    "opener": true
+  },
+  {
+    "id": "en-repeated-less-more-simile",
+    "pattern": "\\bless[ \\t]+like[ \\t]+[^.!?\\r\\n,;:]{1,65}?(?:,[ \\t]*(?:and[ \\t]+)?|[ \\t]+and[ \\t]+)more[ \\t]+like[ \\t]+[^.!?\\r\\n,;:]{1,65}",
+    "hint": "비교 틀이 반복되면 원문에 실제 차이가 있는지 확인하세요. 없는 차이를 만들지 말고 중복만 덜어내세요. 필요한 비교와 한 번의 의도적인 비유는 보존하세요.",
+    "sample": "It felt less like a tool and more like a stage. It looked less like a room and more like a shrine.",
+    "keep": "It felt less like a tool and more like a stage.",
+    "basis": [
+      "GRAPH5",
+      "EDIT"
+    ],
+    "repeat_within": 600
+  },
+  {
+    "id": "en-repeated-hypothetical-person",
+    "pattern": "\\bwith[ \\t]+the[ \\t]+[^.!?\\r\\n,;:]{1,55}?[ \\t]+of[ \\t]+(?:someone|a[ \\t]+(?:man|woman|person))[ \\t]+who\\b",
+    "hint": "가상의 다른 사람에 빗댄 묘사가 반복되면 원문에 있는 행동만 활용하세요. 새 행동을 만들지 말고 중복만 덜어내세요. 한 번의 비유와 필요한 인물 비교는 보존하세요.",
+    "sample": "She spoke with the patience of someone who had waited. He moved with the confidence of a man who knew the room.",
+    "keep": "She spoke with the patience of someone who had waited.",
+    "basis": [
+      "SIMILE",
+      "EDIT"
+    ],
+    "repeat_within": 600
+  },
+  {
+    "id": "ko-repeated-half-right",
+    "pattern": "반은[ \\t]+맞고[ \\t]+반은[ \\t]+틀(?:립니다|려요|렸다|렸습니다|리다)",
+    "hint": "반반 평가가 반복되면 원문에 있는 근거와 구분만 활용하세요. 새 근거를 더하지 말고 중복만 덜어내세요. 실제로 두 부분을 구별하는 평가는 보존하세요.",
+    "sample": "그 말은 반은 맞고 반은 틀립니다. 다른 주장도 반은 맞고 반은 틀려요.",
+    "keep": "이 주장은 반은 맞고 반은 틀립니다. 첫 절만 실험으로 확인됐습니다.",
+    "basis": [
+      "KPLAN",
+      "EDIT"
+    ],
+    "repeat_within": 600
+  },
+  {
+    "id": "ko-repeated-converging-question",
+    "pattern": "질문은[ \\t]+하나로[ \\t]+모(?:인다|입니다)",
+    "hint": "질문 예고가 반복되면 원문에 있는 질문부터 쓰세요. 새 질문을 만들지 말고 중복만 덜어내세요. 여러 논점을 모으는 필요한 전환은 보존하세요.",
+    "sample": "질문은 하나로 모인다. 누가 결정하는가? 질문은 하나로 모입니다. 누가 책임지는가?",
+    "keep": "질문은 하나로 모인다. 누가 결정하는가?",
+    "basis": [
+      "KNEWS",
+      "EDIT"
+    ],
+    "repeat_within": 600
+  },
+  {
+    "id": "en-repeated-heres-the-thing",
+    "pattern": "Here['’]s[ \\t]+the[ \\t]+thing(?=[ \\t]*[:.!?])",
+    "hint": "같은 도입이 가까이 반복되면 원문에 있는 내용부터 쓰고 중복만 덜어내세요. 새 주장이나 이유를 만들지 마세요. 한 번의 자연스러운 도입은 보존하세요.",
+    "sample": "Here's the thing: time is short. Here’s the thing: cost is high.",
+    "keep": "Here's the thing: the deadline is tomorrow.",
+    "basis": [
+      "THESIS",
+      "EDIT"
+    ],
+    "opener": true,
+    "repeat_within": 600
+  }
+]
